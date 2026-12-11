@@ -1,47 +1,84 @@
 # BongoCat Chest Companion
 
-BongoCat의 **왼쪽 일반 아이템·오른쪽 감정표현 상자**를 자동 수령하는 비공식 Windows 플러그인입니다.
+**English** | [한국어](README.ko.md)
 
-게임이 정한 대기 시간이 끝나고 카운트가 충분할 때 기존 구매 함수를 호출합니다. 버튼 하나당 1,000을 사용하며, 둘 다 준비되면 순서대로 처리합니다. 마우스 위치나 화면 해상도 설정은 필요 없습니다. 카운트와 대기 시간을 변경하지 않습니다.
+An unofficial Windows plugin that claims BongoCat's **left cosmetic chest and right emote chest** when they become available.
 
-## 다운로드와 설치
+The plugin uses the game's existing purchase handler after the cooldown ends and enough counts are available. Each chest costs 1,000 counts; when both are ready, they are processed one at a time. No mouse coordinates or display settings are required. The plugin does not change counts or cooldowns.
 
-[Releases](https://github.com/jxchlee/bongocat-chest-companion/releases)에서 **BongoAutoClaim-1.1.2.zip**을 받으세요. `Code → Download ZIP`은 개발용 소스이며 실행 DLL이 없습니다.
+## Download and installation
 
-이 배포본은 **플러그인만 포함**합니다. 게임, BepInEx, Unity 기본 라이브러리는 포함하지 않습니다. 설치 전에 [필수 구성요소](docs/DEPENDENCIES.md)를 읽고 호환되는 Windows corlib 폴더를 준비해야 합니다. 현재 완전한 단일 클릭 설치는 아닙니다.
+Download **BongoAutoClaim-1.1.2.zip** from [Releases](https://github.com/jxchlee/bongocat-chest-companion/releases). `Code → Download ZIP` provides development sources without a compiled plugin DLL.
 
-1. BongoCat을 정상 종료합니다.
-2. 배포 ZIP을 새 폴더에 풉니다.
-3. `Install.cmd`를 실행하고 게임 폴더와 호환 corlib 폴더를 입력합니다. BepInEx는 공식 배포본을 내려받아 고정 SHA-256을 확인합니다.
-4. Steam에서 BongoCat을 실행합니다. 양쪽 자동 수령은 기본으로 켜집니다.
+The release contains **the plugin and installation scripts only**. Game files, BepInEx binaries, and Unity core libraries are not bundled. You must separately obtain compatible Windows corlibs before installing. This is **not a fully self-contained, one-click installer**.
 
-Windows 정책이 PowerShell 실행을 막으면 [설치 상세](docs/INSTALL.md)를 참고하세요. 기존 모드 로더가 설치돼 있으면 자동 설치를 중단합니다. 설치 스크립트는 기존 모드 파일을 덮어쓰지 않습니다.
+1. Close BongoCat normally.
+2. Extract the release ZIP into a new folder.
+3. Prepare the compatible Windows corlib folder described below.
+4. Run `Install.cmd` and enter your BongoCat installation folder and corlib folder. The installer downloads BepInEx from its official release and checks its pinned SHA-256 hash.
+5. Launch BongoCat through Steam. Both chest types are enabled by default.
 
-설치 후에는 BongoCat과 함께 로드되므로 별도 자동 클릭 프로그램을 실행할 필요가 없습니다. PC 자동 시작으로 BongoCat을 켜도 같은 방식으로 로드됩니다. 게임 재설치로 추가 파일이 없어지면 플러그인도 다시 설치해야 합니다.
+The installer stops if another mod loader is already installed; it does not overwrite an existing mod installation. See [detailed installation notes (Korean)](docs/INSTALL.md) for additional examples.
 
-## 지원 범위
+Once installed, the plugin loads with BongoCat, including when Windows starts BongoCat automatically. No separate clicker needs to run. Reinstalling the game may remove the plugin files, requiring installation again.
 
-| 항목 | 검증한 값 |
+### Required Windows core libraries
+
+This game's stripped Mono runtime is missing APIs required by the loader. The tested setup uses BepInEx 5.4.23.6 with a separate, compatible Windows corlib folder.
+
+- [Official BepInEx 5.4.23.6 release](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6)
+- [BongoCat compatibility discussion, issue #1144](https://github.com/BepInEx/BepInEx/issues/1144)
+- [Community archive discussed in that issue](https://github.com/user-attachments/files/23295785/BongocatManaged.zip)
+
+The community archive is not an authenticated official Unity distribution. Obtain and use it only if you have the necessary permission and have checked its source. This project does not bundle or automatically download it. The installer accepts only the exact framework files and hashes listed in `corlibs-manifest.json`; additional UnityEngine or game DLLs are not copied.
+
+The archive used in local testing had SHA-256:
+
+```text
+90c337eae84389e387fe3c6d9bbb42be9afc99ae85650561e6d1e1316b619e82
+```
+
+See [dependency notes (Korean)](docs/DEPENDENCIES.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+### PowerShell installation
+
+Use Steam's **Manage → Browse local files** to find your game folder. Paths vary by PC.
+
+```powershell
+.\Install.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat' -CorlibDir 'D:\Dependencies\BongocatManaged'
+```
+
+If PowerShell's execution policy blocks the script, a process-scoped invocation is available. Follow your organization's policies on managed computers.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat' -CorlibDir 'D:\Dependencies\BongocatManaged'
+```
+
+You can supply an already downloaded official BepInEx ZIP with `-BepInExZip`. Add `-CheckOnly` to validate prerequisites without downloading or installing anything. Write permission to the game folder is required.
+
+## Supported configuration
+
+| Component | Tested value |
 | --- | --- |
 | OS | Windows x64 |
 | BongoCat | Steam BuildID 27287284 |
 | Unity | 6000.2.8f1 Mono |
 | BepInEx | 5.4.23.6 Windows x64 |
-| 플러그인 | 1.1.2 |
+| Plugin | 1.1.2 |
 | Assembly-CSharp.dll SHA-256 | `9050f3d5be155ac99996b1f4509a090bfbb019555416bf074b409addd2cc4bbd` |
 
-다른 버전에서는 자동 수령을 중단합니다. 게임 업데이트 후에는 코드 검토와 재빌드가 필요합니다. 모든 PC와 향후 버전에서의 동작을 보장하지 않습니다. 공개 시점의 게임 버전이 위와 같다는 의미도 아닙니다.
+The plugin disables claiming on other game builds. Game updates require compatibility review and a rebuild. This does not imply that the current Steam release matches the tested build, or that every PC and future version is supported.
 
-## 사용 중 켜기 / 끄기
+## Enable or disable claiming
 
-PowerShell에서 배포 폴더로 이동한 뒤 실행합니다.
+Run these commands in PowerShell from the extracted release folder:
 
 ```powershell
 .\Set-AutoClaim.ps1 -State Off -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat'
 .\Set-AutoClaim.ps1 -State On -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat'
 ```
 
-또는 게임 폴더의 `BepInEx/config/local.bongocat.autoclaim.cfg`를 편집하세요.
+Alternatively, edit `BepInEx/config/local.bongocat.autoclaim.cfg` in the game folder:
 
 ```ini
 [General]
@@ -49,46 +86,46 @@ Enabled = true
 ClaimEmoteChest = true
 ```
 
-`Enabled`는 전체 자동화, `ClaimEmoteChest`는 오른쪽 상자 포함 여부입니다. 5초 이내 반영되며 이미 시작된 구매는 완료될 수 있습니다.
+`Enabled` controls all claiming. `ClaimEmoteChest` includes the right-hand emote chest. Changes apply within five seconds; an already started purchase may still complete.
 
-## 확인 / 문제 해결
+## Troubleshooting
 
-게임 폴더의 `BepInEx/LogOutput.log`에서 확인합니다.
+Check `BepInEx/LogOutput.log` in the game folder:
 
-- `Loaded. Normal chest enabled=True; emote=True`: 양쪽 켜짐.
-- `Game reported purchase success`, `spentDelta=1000`: 게임이 구매 성공과 1,000 차감을 보고.
-- `secondsLeft`: 게임의 남은 대기 시간. 0이어도 Steam 토큰이나 카운트 조건을 기다릴 수 있습니다.
-- `Unsupported game build`: 게임 버전 불일치. 버전 검사를 삭제해서 사용하지 마세요.
-- 시작 충돌 / 검은 창: 게임을 종료하고 `doorstop_config.ini`의 `[General] enabled = false`로 로더를 끄면 기본 게임 실행으로 되돌릴 수 있습니다.
+- `Loaded. Normal chest enabled=True; emote=True`: both chest types are enabled.
+- `Game reported purchase success` with `spentDelta=1000`: the game reported a successful purchase and a 1,000-count deduction.
+- `secondsLeft`: the game's remaining cooldown. Even at zero, claiming may wait for sufficient counts or Steam inventory tokens.
+- `Unsupported game build`: the game version does not match. Do not remove the version check to force it to run.
+- Crash or black screen at startup: close the game and set `enabled = false` under `[General]` in `doorstop_config.ini` to disable the loader and return to the base game.
 
-지원 요청에 전체 로그를 공개하지 마세요. 사용자 이름·경로·Steam 관련 정보가 들어갈 수 있습니다. 필요한 오류 부분에서 개인 정보를 지우고 공유하세요.
+Avoid posting complete logs publicly: they may include your username, local paths, or Steam-related information. Share only relevant error excerpts after removing personal information.
 
-## 삭제
+## Uninstall
 
-BongoCat을 종료한 뒤 다음을 실행합니다.
+Close BongoCat, then run:
 
 ```powershell
 .\Uninstall.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat'
 ```
 
-설치 명세와 해시가 일치하는 추가 파일만 제거합니다. 수정된 설정과 로그, 빈 폴더는 남습니다.
+The script removes only added files that still match their installation-manifest hashes. Modified settings, logs, and empty folders are preserved.
 
-## 소스 빌드와 검증
+## Build from source and validation
 
-Windows, .NET 10 SDK, 지원 버전의 본인 게임 설치, 별도 BepInEx가 필요합니다.
+Building requires Windows, the .NET 10 SDK, your own installation of the supported game build, and a separate BepInEx installation.
 
 ```powershell
 .\scripts\Build-Release.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\BongoCat' -BepInExDir 'D:\Dependencies\BepInEx'
 ```
 
-`release/BongoAutoClaim-1.1.2.zip`이 생성됩니다. 게임 DLL과 외부 라이브러리는 빌드 출력과 ZIP에 복사하지 않습니다. 구매 조건과 두 버튼 순차 처리에 관한 22개 모의 검사가 포함돼 있습니다. 이는 Unity와 Steam의 실제 실행 검사를 대신하지 않습니다.
+This creates `release/BongoAutoClaim-1.1.2.zip`, including both README languages. Game DLLs and external libraries are not copied into the build output or release ZIP. The repository includes 22 simulation checks for purchase eligibility and sequential processing of both buttons; these do not replace live Unity and Steam testing.
 
-로컬 검증 기록: 이전 검토 빌드에서 양쪽 실제 수령을 확인했고, 현재 지원 빌드에서는 네 구매 관련 타입이 동일한 것을 검토한 뒤 실제 Emote 수령·1,000 차감을 확인했습니다. 현재 빌드의 Cosmetic은 당시 정상 대기 중이었으므로 별도 새 수령 증거를 주장하지 않습니다. 공개용 설치기는 복사본 폴더로 설치·제거 검사를 했으며 다른 PC에서는 미검증입니다.
+Local validation: both chest types were successfully claimed on an earlier reviewed game build. For the currently supported build, the four purchase-related types were reviewed as unchanged, followed by a live emote claim and a 1,000-count deduction. The cosmetic chest was still on its normal cooldown during that validation, so a new cosmetic purchase on this build is not claimed as verified. The public installer was tested for installation and removal in a copied fixture folder, not on other PCs.
 
-## 프로젝트 이름
+## Project name
 
-표시 이름은 **BongoCat Chest Companion**입니다. 기존 설치와 호환되도록 DLL 이름(`BongoAutoClaim.dll`)과 설정 ID(`local.bongocat.autoclaim`)는 유지합니다.
+The display name is **BongoCat Chest Companion**. The DLL name (`BongoAutoClaim.dll`) and settings ID (`local.bongocat.autoclaim`) are retained for compatibility with existing installations.
 
-## 라이선스
+## License
 
-이 플러그인과 원본 스크립트는 MIT입니다. 외부 구성요소와 게임의 권리는 별개입니다. [외부 구성요소 고지](THIRD-PARTY-NOTICES.md)를 읽어주세요.
+The plugin and original scripts are MIT licensed. External components and the game retain their respective rights. See [third-party notices](THIRD-PARTY-NOTICES.md).

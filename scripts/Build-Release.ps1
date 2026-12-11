@@ -9,7 +9,7 @@ $release = Join-Path $root 'release\BongoAutoClaim-1.1.2'
 if (Test-Path -LiteralPath $release) { throw 'Release directory already exists. Review it first.' }
 New-Item -ItemType Directory -Force "$release\docs" | Out-Null
 Copy-Item -LiteralPath "$root\src\bin\Release\netstandard2.0\BongoAutoClaim.dll" -Destination $release
-foreach ($name in @('README.md','LICENSE','THIRD-PARTY-NOTICES.md','Install.ps1','Install.cmd','Uninstall.ps1','Set-AutoClaim.ps1','corlibs-manifest.json')) {
+foreach ($name in @('README.md','README.ko.md','LICENSE','THIRD-PARTY-NOTICES.md','Install.ps1','Install.cmd','Uninstall.ps1','Set-AutoClaim.ps1','corlibs-manifest.json')) {
     Copy-Item -LiteralPath (Join-Path $root $name) -Destination $release
 }
 Copy-Item "$root\docs\*.md" "$release\docs"
