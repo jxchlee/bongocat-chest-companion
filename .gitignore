@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.dependencies/
+artifacts/
+release/
+*.log
+*.dmp
+*.pdb
+*.zip
+*.dll
+*.exe

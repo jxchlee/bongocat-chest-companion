@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BongoAutoClaim</AssemblyName>
+    <Version>1.1.2</Version>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(MSBuildProjectDirectory)/../.dependencies/BepInEx</BepInExDir>
+  </PropertyGroup>
+  <Target Name="CheckDependencies" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(GameDir)' == ''" Text="Provide -p:GameDir=... pointing to your installed BongoCat folder." />
+    <Error Condition="!Exists('$(GameDir)/BongoCat_Data/Managed/Assembly-CSharp.dll')" Text="Game assembly missing in GameDir." />
+    <Error Condition="!Exists('$(BepInExDir)/core/BepInEx.dll')" Text="Provide BepInExDir or extract BepInEx into .dependencies." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExDir)/core/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDir)/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameDir)/BongoCat_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameDir)/BongoCat_Data/Managed/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameDir)/BongoCat_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
